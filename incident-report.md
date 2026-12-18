@@ -9,18 +9,21 @@ Investigation Status:   Completed – Authorization Unverified
 Incident Date:          December 13, 2026
 Time Standard:          UTC  
 
-Anonymization Notice: IP addresses, hostnames, usernames, and other identifying details have been replaced with fictional placeholders for privacy. 
-These placeholders do not represent actual indicators of compromise (IOCs).
+Anonymization Notice:   IP addresses, hostnames, usernames, and other identifying details have been replaced with fictional placeholders for privacy. These placeholders do not represent actual 
+indicators of compromise (IOCs).
 
 1. Executive Summary
 On December 13, 2026, a security alert was generated for a successful RemoteInteractive logon (Windows Event ID 4624, Logon Type 10) involving the ADMIN_USER account on the WORKSTATION-01 endpoint.
 The original alert identified the source IP address 203.0.113.10. Splunk confirmed a corresponding Type 10 logon at approximately 11:23:54 UTC. The alert itself was raised at 12:00 UTC.
 
-Further investigation identified a subsequent RemoteInteractive logon using the PRIVILEGED_USER account from the same source IP address. Process execution telemetry associated with that session showed the execution of patched.exe and NLBrute.exe. The patched.exe command lines referenced username, password, and target lists. Sysmon network telemetry also recorded a substantial volume of outbound TCP connection events initiated by this process against numerous destination IP addresses.
+Further investigation identified a subsequent RemoteInteractive logon using the PRIVILEGED_USER account from the same source IP address. Process execution telemetry associated with that session
+showed the execution of patched.exe and NLBrute.exe. The patched.exe command lines referenced username, password, and target lists. Sysmon network telemetry also recorded a substantial volume of 
+outbound TCP connection events initiated by this process against numerous destination IP addresses.
 The endpoint subsequently experienced a restart. The available evidence also showed RDP session disconnection and reconnection activity associated with the PRIVILEGED_USER session.
-
-A separate source IP, 198.51.100.20, generated repeated failed network logon attempts against the TEST_USER and ADMIN_USER accounts. No successful logon from this supplementary source IP was identified in the selected full-day Security log search.
-The investigation establishes suspicious remote access and process/network activity. However, the available evidence does not establish whether the initial remote access was authorized, who operated the sessions, or whether the attempted connections to external systems were successful.
+A separate source IP, 198.51.100.20, generated repeated failed network logon attempts against the TEST_USER and ADMIN_USER accounts. No successful logon from this supplementary source 
+IP was identified in the selected full-day Security log search.
+The investigation establishes suspicious remote access and process/network activity. However, the available evidence does not establish whether the initial remote access was authorized, 
+who operated the sessions, or whether the attempted connections to external systems were successful.
 
 Overall assessment: The observed activity is consistent with potentially unauthorized remote access followed by automated authentication-testing or scanning activity. Authorization remains unverified.
 
@@ -49,7 +52,8 @@ The available telemetry does not identify the human operator behind these accoun
 WHAT – What happened?
 A successful RemoteInteractive authentication event was recorded for the ADMIN_USER account.
 Further investigation identified another successful RemoteInteractive logon using the PRIVILEGED_USER account from the same source IP.
-During the PRIVILEGED_USER session, Sysmon recorded execution of patched.exe with command-line arguments referencing username, password, and target lists. The same process was associated with a large volume of outbound TCP connection events to numerous destination IP addresses.
+During the PRIVILEGED_USER session, Sysmon recorded execution of patched.exe with command-line arguments referencing username, password, and target lists. The same process was associated with a 
+large volume of outbound TCP connection events to numerous destination IP addresses.
 The investigation also identified execution of NLBrute.exe during the PRIVILEGED_USER session.
 The endpoint subsequently underwent a restart, and RDP session disconnection and reconnection events were recorded for the PRIVILEGED_USER session.
 Separately, another source IP generated repeated failed network authentication attempts against two account names.
@@ -92,7 +96,8 @@ These results are mixed and do not establish whether the source was legitimate o
 The supplementary failed authentication activity originated from 198.51.100.20.
 WHY – Why did it happen?
 The exact motivation and purpose of the activity cannot be established from the available logs.
-However, the execution of patched.exe with username, password, and target list arguments, together with its extensive outbound connection activity, is consistent with automated authentication testing or remote-service scanning.
+However, the execution of patched.exe with username, password, and target list arguments, together with its extensive outbound connection activity, is consistent with automated authentication 
+testing or remote-service scanning.
 The execution of NLBrute.exe during the same PRIVILEGED_USER session adds further concern.
 The possibility of unauthorized access must be considered, but the investigation cannot definitively establish the operator's intent or confirm that the initial access was malicious.
 
@@ -105,7 +110,8 @@ The available evidence indicates the following sequence:
 5. During the PRIVILEGED_USER session, cmd.exe, multiple instances of patched.exe, and NLBrute.exe were executed.
 6. Sysmon recorded extensive outbound TCP connection activity associated with patched.exe.
 7. The PRIVILEGED_USER RDP session disconnected and later reconnected.
-This sequence demonstrates successful remote authentication and suspicious subsequent activity. It does not, by itself, establish the initial access method, the identity of the operator, or whether any external authentication attempts succeeded.
+This sequence demonstrates successful remote authentication and suspicious subsequent activity. It does not, by itself, establish the initial access method, the identity of the operator,
+or whether any external authentication attempts succeeded.
 
 4. Detailed Technical Findings
 4.1 Initial Administrator Remote Logon
@@ -144,7 +150,8 @@ Windows System logs recorded:
 - Event ID 13 at 11:56:16 UTC – OS shutdown event.
 - Event ID 12 at 11:56:18 UTC – OS started event.
 - Event ID 6005 at 11:56:30 UTC – Event Log service started.
-The restart occurred after the suspicious process execution. However, the available evidence does not establish that the specific shutdown.exe -unexpected execution at 11:24:51 directly caused the restart recorded at 11:55:50.
+The restart occurred after the suspicious process execution. However, the available evidence does not establish that the specific shutdown.exe -unexpected execution at 11:24:51 directly caused the
+restart recorded at 11:55:50.
 4.3 Subsequent Root Remote Logon
 Following the endpoint restart, another successful RemoteInteractive logon was identified.
 Source IP: 203.0.113.10
@@ -180,7 +187,9 @@ The patched.exe command lines referenced:
 Different execution records included thread-related arguments such as -T 250, -T 5000, and -T 50.
 
 The process events showed Logon ID LOGON-ID-REDACTED-02, linking these executions to the observed PRIVILEGED_USER RemoteInteractive session.
-The command-line arguments and execution context are consistent with automated authentication testing or scanning. The exact tool functionality and whether any authentication attempts succeeded were not established.
+The command-line arguments and execution context are consistent with automated authentication testing or scanning. The exact tool functionality and whether any authentication attempts succeeded 
+were not established.
+
 4.5 Root Session Network Activity
 Sysmon Event ID 3 network telemetry was examined for connections associated with patched.exe.
 
@@ -293,8 +302,10 @@ The following limitations apply:
 The investigation confirmed successful RemoteInteractive logons to the WORKSTATION-01 endpoint using the ADMIN_USER and PRIVILEGED_USER accounts from the same source IP address, 203.0.113.10.
 The subsequent PRIVILEGED_USER session contained suspicious process execution and extensive outbound network connection activity consistent with automated remote-service scanning or authentication testing.
 The endpoint also experienced a restart, and the PRIVILEGED_USER RDP session later disconnected and reconnected.
-A separate source IP generated repeated failed authentication attempts against TEST_USERistrative account names. No successful authentication from that supplementary IP was identified in the selected full-day Security log search.
-Final conclusion: The observed activity is suspicious and warrants treatment as a potential security incident. The available evidence supports concerns about potentially unauthorized remote access and subsequent automated network activity. However, because the legitimacy of the primary source IP and remote sessions could not be verified, the investigation cannot conclusively determine whether the access was authorized or confirm the full extent of compromise.
+A separate source IP generated repeated failed authentication attempts against TEST_USERistrative account names. No successful authentication from that supplementary IP was identified in the selected
+full-day Security log search.
+Final conclusion: The observed activity is suspicious and warrants treatment as a potential security incident. The available evidence supports concerns about potentially unauthorized remote access and subsequent automated network activity. However, because the legitimacy of the primary source IP and remote sessions could not be verified, the investigation cannot conclusively determine whether the access was
+authorized or confirm the full extent of compromise.
 
 Recommended disposition: Escalate for authorization validation and incident response review. If the remote sessions cannot be verified as legitimate, proceed with containment and deeper forensic analysis.
 Report prepared for: SOC Investigation / MYDFIR SOC Accelerator
