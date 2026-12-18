@@ -1,15 +1,16 @@
 SOC Investigation Report 1
 
 Potential Unauthorized Remote Desktop Access – WORKSTATION-01
-Case Reference: SOC-CASE-001
-Alert Name: KCD – Identity – Potential RDP Login Detected
-Source: Splunk
-Original Severity: Medium
-Investigation Status: Completed – Authorization Unverified
-Incident Date: December 13, 2026
-Time Standard: UTC  
+Case Reference:         SOC-CASE-001
+Alert Name:             KCD – Identity – Potential RDP Login Detected
+Source:                 Splunk
+Original Severity:      Medium
+Investigation Status:   Completed – Authorization Unverified
+Incident Date:          December 13, 2026
+Time Standard:          UTC  
 
-Anonymization Notice: IP addresses, hostnames, usernames, and other identifying details have been replaced with fictional placeholders for privacy. These placeholders do not represent actual indicators of compromise (IOCs).
+Anonymization Notice: IP addresses, hostnames, usernames, and other identifying details have been replaced with fictional placeholders for privacy. 
+These placeholders do not represent actual indicators of compromise (IOCs).
 
 1. Executive Summary
 On December 13, 2026, a security alert was generated for a successful RemoteInteractive logon (Windows Event ID 4624, Logon Type 10) involving the ADMIN_USER account on the WORKSTATION-01 endpoint.
