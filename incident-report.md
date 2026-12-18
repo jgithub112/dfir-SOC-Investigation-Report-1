@@ -26,6 +26,7 @@ The investigation establishes suspicious remote access and process/network activ
 Overall assessment: The observed activity is consistent with potentially unauthorized remote access followed by automated authentication-testing or scanning activity. Authorization remains unverified.
 
 2. Investigation Objectives
+
 The investigation aimed to:
 1. Validate the original RDP-related alert.
 2. Identify the accounts and source IP addresses involved.
