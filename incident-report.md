@@ -1,4 +1,4 @@
-SOC Investigation Report 1
+SOC Investigation Report 
 
 Potential Unauthorized Remote Desktop Access – WORKSTATION-01
 Case Reference:         SOC-CASE-001
